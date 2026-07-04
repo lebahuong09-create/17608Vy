@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dành riêng cho Vy ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(to bottom,#7ec8ff,#ffd6e7);
+}
+
+#sky{
+position:absolute;
+width:100%;
+height:100%;
+}
+
+.sun{
+position:absolute;
+right:40px;
+top:40px;
+width:90px;
+height:90px;
+background:#ffd54f;
+border-radius:50%;
+box-shadow:0 0 60px gold;
+}
+
+.cloud{
+position:absolute;
+font-size:45px;
+animation:cloudMove linear infinite;
+}
+
+.c1{top:50px;animation-duration:30s;}
+.c2{top:140px;animation-duration:38s;}
+.c3{top:230px;animation-duration:26s;}
+
+@keyframes cloudMove{
+from{left:-20%;}
+to{left:120%;}
+}
+
+#ground{
+position:absolute;
+bottom:0;
+width:100%;
+height:130px;
+background:#67c26f;
+}
+
+#rail{
+position:absolute;
+bottom:110px;
+width:100%;
+height:8px;
+background:#444;
+}
+
+#rail:before{
+content:"";
+position:absolute;
+top:-12px;
+width:100%;
+height:3px;
+background:#888;
+}
+
+#rail:after{
+content:"";
+position:absolute;
+top:12px;
+width:100%;
+height:3px;
+background:#888;
+}
+
+#train{
+position:absolute;
+bottom:118px;
+left:-900px;
+display:flex;
+transition:9s linear;
+}
+
+.engine,.car{
+width:120px;
+height:90px;
+background:#ff5a7a;
+border-radius:14px;
+margin-right:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+color:white;
+position:relative;
+}
+
+.engine{
+background:#ff3d68;
+}
+
+.wheel{
+position:absolute;
+bottom:-12px;
+width:20px;
+height:20px;
+background:#222;
+border-radius:50%;
+}
+
+.w1{left:18px;}
+.w2{right:18px;}
+
+#story{
+display:none;
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:420px;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,.2);
+text-align:center;
+}
+
+#title{
+font-size:30px;
+color:#ff3d7f;
+margin-bottom:15px;
+}
+
+#text{
+font-size:20px;
+line-height:1.8;
+min-height:120px;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+border-radius:30px;
+font-size:18px;
+color:white;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+}
+
+#no{
+background:#777;
+position:relative;
+margin-left:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="sky">
+
+<div class="sun"></div>
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">☁️</div>
+
+</div>
+
+<div id="rail"></div>
+<div id="ground"></div>
+
+<div id="train">
+
+<div class="engine">
+🚂
+<div class="wheel w1"></div>
+<div class="wheel w2"></div>
+</div>
+
+<div class="car">
+Xin
+<div class="wheel w1"></div>
+<div class="wheel w2"></div>
+</div>
+
+<div class="car">
+Chào
+<div class="wheel w1"></div>
+<div class="wheel w2"></div>
+</div>
+
+<div class="car">
+Vy ❤️
+<div class="wheel w1"></div>
+<div class="wheel w2"></div>
+</div>
+
+<div class="car">
+🌹
+<div class="wheel w1"></div>
+<div class="wheel w2"></div>
+</div>
+
+</div>
+
+<div id="story">
+
+<div id="title">
+Một chuyến tàu nhỏ...
+</div>
+
+<div id="text">
+...
+</div>
+
+<button id="yes" class="btn">
+💖 Tiếp tục
+</button>
+
+<button id="no" class="btn">
+🤭 Thoát
+</button>
+
+</div>
+
+<script>const train=document.getElementById("train");
+const story=document.getElementById("story");
+const text=document.getElementById("text");
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+const pages=[
+"Xin chào Vy 😊",
+"Có lẽ cậu sẽ thắc mắc vì sao lại có chuyến tàu này...",
+"Vì mỗi toa tàu đều chở một điều tớ muốn nói với cậu.",
+"Toa thứ nhất: Cảm ơn cậu đã xuất hiện.",
+"Toa thứ hai: Cảm ơn vì đã khiến tớ cười nhiều hơn.",
+"Toa cuối cùng... chở theo trái tim của tớ ❤️"
+];
+
+let page=0;
+
+window.onload=function(){
+
+setTimeout(()=>{
+train.style.left="50%";
+train.style.transform="translateX(-50%)";
+},500);
+
+setTimeout(()=>{
+story.style.display="block";
+typeText(pages[0]);
+},9500);
+
+};
+
+function typeText(str){
+
+text.innerHTML="";
+let i=0;
+
+const timer=setInterval(()=>{
+
+text.innerHTML+=str.charAt(i);
+
+i++;
+
+if(i>=str.length){
+
+clearInterval(timer);
+
+}
+
+},40);
+
+}
+
+yes.onclick=function(){
+
+page++;
+
+if(page<pages.length){
+
+typeText(pages[page]);
+
+if(page===pages.length-1){
+
+yes.innerHTML="❤️ Đồng ý đọc tiếp";
+
+}
+
+return;
+
+}
+
+story.innerHTML=`
+
+<h2 style="color:#ff4081;font-size:32px;">
+Vy à ❤️
+</h2>
+
+<p style="font-size:21px;line-height:1.8;margin-top:20px;">
+
+Nếu được...
+
+Tớ muốn từ hôm nay trở thành người cùng cậu đi qua những chuyến tàu tiếp theo của cuộc đời.
+
+Vy có đồng ý làm người yêu tớ không?
+
+</p>
+
+<div style="margin-top:25px;">
+
+<button id="accept" class="btn"
+style="background:#ff4d6d;">
+💖 Đồng ý
+</button>
+
+<button id="escape" class="btn"
+style="background:#777;">
+🙈 Để tớ suy nghĩ
+</button>
+
+</div>
+
+`;
+
+setTimeout(bindLastButtons,100);
+
+};
+
+function bindLastButtons(){
+
+const accept=document.getElementById("accept");
+const escape=document.getElementById("escape");
+
+const funny=[
+"Ơ kìa 😂",
+"Bắt không được đâu 😝",
+"Ấn nút bên trái đi ❤️",
+"Cho tớ cơ hội nha 🥺",
+"Vy dễ thương quá 🌹",
+"Không trốn được đâu 😆"
+];
+
+escape.onmouseover=move;
+escape.onclick=move;
+
+function move(){
+
+escape.style.position="fixed";
+escape.style.left=Math.random()*(window.innerWidth-170)+"px";
+escape.style.top=Math.random()*(window.innerHeight-80)+"px";
+
+escape.innerHTML=
+funny[Math.floor(Math.random()*funny.length)];
+
+}
+
+accept.onclick=function(){
+
+document.body.innerHTML=`
+
+<div style="height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(#ffd6e7,#fff);">
+
+<h1 style="color:#ff3d7f;font-size:42px;">
+❤️ Cảm ơn Vy ❤️
+</h1>
+
+<p style="width:85%;
+font-size:22px;
+text-align:center;
+line-height:1.8;">
+
+Từ hôm nay...
+
+chuyến tàu này đã có thêm
+một hành khách đặc biệt.
+
+Đó chính là cậu. 🌹
+
+</p>
+
+<div id="effect"></div>
+
+`;
+
+fire();
+
+};
+
+}function fire(){
+
+setInterval(()=>{
+
+// Tim bay
+
+const heart=document.createElement("div");
+
+heart.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top=window.innerHeight+"px";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.transition="4s linear";
+heart.style.pointerEvents="none";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.top="-100px";
+heart.style.opacity="0";
+
+},20);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},4000);
+
+},180);
+
+
+
+setInterval(()=>{
+
+// Pháo hoa
+
+for(let i=0;i<45;i++){
+
+const p=document.createElement("div");
+
+p.innerHTML=["✨","🎉","💖","🌸"][Math.floor(Math.random()*4)];
+
+p.style.position="fixed";
+p.style.left="50%";
+p.style.top="45%";
+p.style.fontSize=(18+Math.random()*18)+"px";
+p.style.pointerEvents="none";
+p.style.transition="1.6s";
+
+const angle=Math.random()*360;
+const distance=80+Math.random()*220;
+
+document.body.appendChild(p);
+
+setTimeout(()=>{
+
+p.style.transform=
+`translate(${Math.cos(angle*Math.PI/180)*distance}px,
+${Math.sin(angle*Math.PI/180)*distance}px)
+rotate(${Math.random()*360}deg)`;
+
+p.style.opacity="0";
+
+},20);
+
+setTimeout(()=>{
+
+p.remove();
+
+},1700);
+
+}
+
+},1800);
+
+
+
+// Hoa rơi
+
+setInterval(()=>{
+
+const flower=document.createElement("div");
+
+flower.innerHTML="🌸";
+
+flower.style.position="fixed";
+flower.style.left=Math.random()*window.innerWidth+"px";
+flower.style.top="-40px";
+flower.style.fontSize=(20+Math.random()*15)+"px";
+flower.style.transition="6s linear";
+flower.style.pointerEvents="none";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+
+flower.style.top=window.innerHeight+50+"px";
+flower.style.transform="rotate(360deg)";
+flower.style.opacity="0";
+
+},20);
+
+setTimeout(()=>{
+
+flower.remove();
+
+},6200);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
